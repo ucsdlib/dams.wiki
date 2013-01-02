@@ -68,6 +68,8 @@
 |-
 | Working || POST || /objects/bb1234567x/transform || objectTransform || xsl, dest, ts, fs, recursive || 200, 400, 404, 500 || Read-write object metadata transform.<br/>If dest is specified, the output will be saved under that fileid. 
 |-
+| Working || GET || /system/info || systemInfo || format=html/json/xml || 200, 500 || Display configuration parameters.
+|-
 | Working || GET || /system/filestores || list || format=html/json/xml || 200, 500 || List configured filestores. 
 |-
 | Working || GET || /system/predicates || predicateList || format=html/json/xml || 200, 500 || List configured predicates.<br/>Do we need this with automatic ns translation?  Everything should be using names only. 
@@ -114,7 +116,7 @@
 {|
 ! Status !! Method !! REST URI !! Description
 |-
-| Not Implemented || GET || /describe || Describe repository 
+| Working || GET || /describe || Describe repository 
 |-
 | Not Implemented || GET || /objects || Basic search 
 |-
