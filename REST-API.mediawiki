@@ -31,6 +31,8 @@
 |-
 | Working || DELETE || /objects/bb1234567x || objectDelete || ts, format=html/json/xml || 200, 400, 500 || Delete an object. 
 |-
+| Working || DELETE || /objects/bb1234567x/selective || selectiveDelete || predicate*, ts, format=html/json/xml || 200, 400, 500 || Selectively delete portions of a metadata record.<br/>id* = multiple predicate names to delete.
+|-
 | Working || DELETE || /files/bb1234567x/1.tif<br/>/files/bb1234567x/1/2.tif || fileDelete || fs, ts, format=html/json/xml || 200, 400, 403, 500 || Delete a file. 
 |-
 |-
@@ -82,6 +84,8 @@
 | Working || GET || /files/bb1234567x/1.tif/fixity<br/>/files/bb1234567x/1/2.tif/fixity || fileFixity ||  <br/> || <br/>  || Check file against checksums.
 |-
 | Working || POST || /files/bb1234567x/1.tif/characterize<br/>/files/bb1234567x/1/2.tif/characterize || fileCharacterize || fs, ts || <br/>  || Extract technical metadata from a file and save it to the triplestore. 
+|-
+| Working || PUT || /files/bb1234567x/1.tif/characterize<br/>/files/bb1234567x/1/2.tif/characterize || fileCharacterize || fs, ts || <br/>  || Replace existing technical metadata. 
 |-
 | Working || GET || /files/bb1234567x/1.tif/characterize<br/>/files/bb1234567x/1/2.tif/characterize || fileCharacterize || fs || <br/>  || Extract technical metadata from a file and display it.
 |-
