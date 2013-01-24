@@ -80,7 +80,7 @@
 |-
 | Working || GET || /system/info || systemInfo || format=html/json/xml || 200, 500 || Display configuration parameters.
 |-
-| Working || GET || /system/version ||  || format=html/json/xml || 200, 500 || Display repository version.
+| Working || GET || /system/version || <br/> || format=html/json/xml || 200, 500 || Display repository version.
 |-
 | Working || GET || /system/filestores || list || format=html/json/xml || 200, 500 || List configured filestores. 
 |-
