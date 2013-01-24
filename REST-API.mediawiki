@@ -3,6 +3,8 @@
 {|
 ! Status !! Method !! URI Pattern !! Name !! Parameters !! Response Codes !! Notes
 |-
+| Working || GET || /objects || objectsListAll || ts, format=html/json/xml || 200, 500 || List all objects in the triplestore
+|-
 | Working || GET || /objects/bb1234567x || objectShow || ts, format=nt/xml || 200, 400, 404, 500 || Non-recursive metadata retrieval.  Need to implement same-predicates retrieval mode. 
 |-
 | Working || GET || /objects/bb1234567x/export || objectShow || ts, format=nt/xml || 200, 400, 404, 500 || Recursive metadata retrieval. 
@@ -12,6 +14,10 @@
 | Working || GET || /objects/bb1234567x/files || objectListFiles || format=html/json/xml || 200, 404, 500 || Get a list of all files attached to this object. 
 |-
 | Working || GET || /objects/bb1234567x/transform || objectTransform || xsl, ts, recursive || 200, 400, 404, 500 || Read-only object transform. 
+|-
+| Working || GET || /events || eventsListAll || es, format=html/json/xml || 200, 500 || List all events in the triplestore.
+|-
+| Working || GET || /events/bb1234567x || objectShow || es, format=nt/rdf || 200, 400, 404, 500 || Retrieve an event record. 
 |-
 | Working || GET || /files/bb1234567x/1.tif<br/>/files/bb1234567x/1/2.tif || fileShow || fs, download, name || <br/>  || Retrieve files (third-party FileStoreServlet with local modifications). 
 |-
@@ -31,7 +37,7 @@
 |-
 | Working || DELETE || /objects/bb1234567x || objectDelete || ts, format=html/json/xml || 200, 400, 500 || Delete an object. 
 |-
-| Working || DELETE || /objects/bb1234567x/selective || selectiveDelete || predicate*, ts, format=html/json/xml || 200, 400, 500 || Selectively delete portions of a metadata record.<br/>id* = multiple predicate names to delete.
+| Working || DELETE || /objects/bb1234567x/selective<br/>/objects/bb1234567x/1/selective || selectiveDelete || predicate*, ts, format=html/json/xml || 200, 400, 500 || Selectively delete portions of an object or component record.<br/>id* = multiple predicate names to delete.
 |-
 | Working || DELETE || /files/bb1234567x/1.tif<br/>/files/bb1234567x/1/2.tif || fileDelete || fs, ts, format=html/json/xml || 200, 400, 403, 500 || Delete a file. 
 |-
@@ -70,7 +76,11 @@
 |-
 | Working || POST || /objects/bb1234567x/transform || objectTransform || xsl, dest, ts, fs, recursive || 200, 400, 404, 500 || Read-write object metadata transform.<br/>If dest is specified, the output will be saved under that fileid. 
 |-
+| Working || GET || /system/config || config || format=html/json/xml || 200, 500 || Reload system configuration. (Doesn't work for Fedora API).
+|-
 | Working || GET || /system/info || systemInfo || format=html/json/xml || 200, 500 || Display configuration parameters.
+|-
+| Working || GET || /system/version ||  || format=html/json/xml || 200, 500 || Display repository version.
 |-
 | Working || GET || /system/filestores || list || format=html/json/xml || 200, 500 || List configured filestores. 
 |-
@@ -90,6 +100,8 @@
 | Working || GET || /files/bb1234567x/1.tif/characterize<br/>/files/bb1234567x/1/2.tif/characterize || fileCharacterize || fs || <br/>  || Extract technical metadata from a file and display it.
 |-
 | Working || POST || /files/bb1234567x/1.tif/derivatives<br/>/files/bb1234567x/1/2.tif/derivatives || fileDerivatives ||  <br/> ||  <br/> || Generate derivatives from a file.
+|-
+| Working || PUT || /files/bb1234567x/1.tif/derivatives<br/>/files/bb1234567x/1/2.tif/derivatives || fileDerivatives ||  <br/> ||  <br/> || Regenerate derivatives from a file.
 |-
 |-
 | Not Implemented || GET || /client/authorize || clientAuthorize || <br/>  ||  <br/> || Check client authorization.<br/>Probably handled at container level
