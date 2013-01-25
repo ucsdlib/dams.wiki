@@ -52,6 +52,10 @@
 |-
 | Working || DELETE || /index || indexDelete || id*, ts, format=html/json/xml || 200, 400, 500 || Bulk delete objects in Solr.<br/>id* = multiple id values for bulk deletion 
 |-
+| Not Tested || POST || /queue || indexQueue || id*, ts, format=html/json/xml || 200, 400, 500 || Bulk add objects to ActiveMQ queue to be updated by DAMS Solrizer.<br/>id* = multiple id values for bulk indexing
+|-
+| Not Tested || DELETE || /queue || indexQueue || id*, ts, format=html/json/xml || 200, 400, 500 || Bulk add objects to ActiveMQ queue to be deleted by DAMS Solrizer.<br/>id* = multiple id values for bulk deletion 
+|-
 |-
 | Working || GET || /repositories || repositoryListAll || ts, format=html/json/xml || 200, 500 || List all repository records. 
 |-
