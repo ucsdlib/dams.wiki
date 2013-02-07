@@ -57,15 +57,15 @@
 | Not Tested || DELETE || /queue || indexQueue || id*, ts, format=html/json/xml || 200, 400, 500 || Bulk add objects to ActiveMQ queue to be deleted by DAMS Solrizer.<br/>id* = multiple id values for bulk deletion 
 |-
 |-
-| Working || GET || /repositories || repositoryListAll || ts, format=html/json/xml || 200, 500 || List all repository records. 
+| Working || GET || /units || unitListAll || ts, format=html/json/xml || 200, 500 || List all repository records. 
 |-
-| Working || GET || /repositories/bb1234567x || repositoryListObjects || ts, format=html/json/xml || 200, 404, 500 || List all objects in a repository. 
+| Working || GET || /units/bb1234567x || unitListObjects || ts, format=html/json/xml || 200, 404, 500 || List all objects in a repository. 
 |-
-| Working || GET || /repositories/bb1234567x/count || repositoryCount || ts, format=html/json/xml || 200, 404, 500 || Count the number of objects in a repository. 
+| Working || GET || /units/bb1234567x/count || unitCount || ts, format=html/json/xml || 200, 404, 500 || Count the number of objects in a repository. 
 |-
-| Not Implemented || GET || /respositories/bb1234567x/embargo || repositoryEmbargo ||  <br/> || <br/>  || List all objects with embargo dates set. 
+| Not Implemented || GET || /units/bb1234567x/embargo || unitEmbargo ||  <br/> || <br/>  || List all objects with embargo dates set. 
 |-
-| Working || GET || /respositories/bb1234567x/files || repositoryFiles || ts, format=html/json/xml || 200, 404, 500 || List all files associated with all objects in a repository. 
+| Working || GET || /units/bb1234567x/files || unitFiles || ts, format=html/json/xml || 200, 404, 500 || List all files associated with all objects in a repository. 
 |-
 |-
 | Working || GET || /collections || collectionListAll || ts, format=html/json/xml || 200, 500 || List all collection records. 
@@ -177,4 +177,6 @@
 | Working || DELETE || /objects/'''oid'''/datastreams/'''fid''' || Delete file
 |-
 | Not Implemented || DELETE || /objects/'''oid'''/relationships || Delete relationship
+|-
+| Working || GET || /system/config || Reload configuration files and recompile XSL stylesheets
 |}
