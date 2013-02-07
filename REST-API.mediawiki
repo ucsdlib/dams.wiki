@@ -1,182 +1,177 @@
 == DAMS 4 REST API Implementation ==
-
 {|
-! Status !! Method !! URI Pattern !! Name !! Parameters !! Response Codes !! Notes
+!Status !! Method !! REST URI !! Name !! Parameters !! Response Codes !! Description
 |-
-| Working || GET || /objects || objectsListAll || ts, format=html/json/xml || 200, 500 || List all objects in the triplestore
+|Not Implemented || GET || /client/authorize || clientAuthorize || <br/>  ||  <br/> || Check client authorization.<br/>Probably handled at container level
 |-
-| Working || GET || /objects/bb1234567x || objectShow || ts, format=nt/xml || 200, 400, 404, 500 || Non-recursive metadata retrieval.  Need to implement same-predicates retrieval mode. 
+|Working || GET || /client/info || clientInfo || ip, user, format=html/json/xml || 200, 500 || Get client information only available server-side, such as userid and IP address.  If ip and user parameters are not specified, they are taken from the request. 
 |-
-| Working || GET || /objects/bb1234567x/export || objectShow || ts, format=nt/xml || 200, 400, 404, 500 || Recursive metadata retrieval. 
+|Working || GET || /collections || collectionListAll || ts, format=html/json/xml || 200, 500 || List all collection records. 
 |-
-| Working || GET || /objects/bb1234567x/exists || objectExists || ts, format=html/json/xml || 200, 404, 500 || Check whether there are any triples describing an object. 
+|Working || GET || /collections/'''oid''' || collectionListObjects || ts, format=html/json/xml || 200, 404, 500 || List all objects in a collection. 
 |-
-| Working || GET || /objects/bb1234567x/files || objectListFiles || format=html/json/xml || 200, 404, 500 || Get a list of all files attached to this object. 
+|Working || GET || /collections/'''oid'''/count || collectionCount || ts, format=html/json/xml || 200, 404, 500 || Count the number of objects in a collection. 
 |-
-| Working || GET || /objects/bb1234567x/transform || objectTransform || xsl, ts, recursive || 200, 400, 404, 500 || Read-only object transform. 
+|Not Implemented || GET || /collections/'''oid'''/embargo || collectionEmbargo || <br/>  ||  <br/> || List all objects with embargo dates set. 
 |-
-| Working || GET || /events || eventsListAll || es, format=html/json/xml || 200, 500 || List all events in the triplestore.
+|Working || GET || /collections/'''oid'''/files || collectionFiles || ts, format=html/json/xml || 200, 404, 500 || List all files associated with all objects in a collection. 
 |-
-| Working || GET || /events/bb1234567x || objectShow || es, format=nt/rdf || 200, 400, 404, 500 || Retrieve an event record. 
+|Working || GET || /events || eventsListAll || es, format=html/json/xml || 200, 500 || List all events in the triplestore.
 |-
-| Working || GET || /files/bb1234567x/1.tif<br/>/files/bb1234567x/1/2.tif || fileShow || fs, download, name || <br/>  || Retrieve files (third-party FileStoreServlet with local modifications). 
+|Working || GET || /events/'''oid''' || objectShow || es, format=nt/rdf || 200, 400, 404, 500 || Retrieve an event record. 
 |-
-| Working || GET || /files/bb1234567x/1.tif/exists<br/>/files/bb1234567x/1/2.tif/exists || fileExists || fs, format=html/json/xml || 200, 404, 500 || Check whether a file exists. 
+|Working || GET || /files/'''oid'''/'''fid'''/characterize<br/>/files/'''oid'''/'''cid'''/'''fid'''/characterize || fileCharacterize || fs || <br/>  || Extract technical metadata from a file and display it.
 |-
-| Working || GET || /client/info || clientInfo || ip, user, format=html/json/xml || 200, 500 || Get client information only available server-side, such as userid and IP address.  If ip and user parameters are not specified, they are taken from the request. 
+|Working || POST || /files/'''oid'''/'''fid'''/characterize<br/>/files/'''oid'''/'''cid'''/'''fid'''/characterize || fileCharacterize || fs, ts || <br/>  || Extract technical metadata from a file and save it to the triplestore. 
 |-
-| Working || POST || /next_id || identifierCreate || name, count, format=html/json/xml || 200, 500 || Generate an identifier. 
+|Working || PUT || /files/'''oid'''/'''fid'''/characterize<br/>/files/'''oid'''/'''cid'''/'''fid'''/characterize || fileCharacterize || fs, ts || <br/>  || Replace existing technical metadata. 
 |-
-| Working || POST || /files/bb1234567x/1.tif<br/>/files/bb1234567x/1/2.tif || fileUpload || fs, ts, format=html/json/xml, FILE || 200, 201, 400, 500 || Upload a new file.<br/>FILE = uploaded data file 
+|Working || POST || /files/'''oid'''/'''fid'''/derivatives<br/>/files/'''oid'''/'''cid'''/'''fid'''/derivatives || fileDerivatives ||  <br/> ||  <br/> || Generate derivatives from a file.
 |-
-| Working || POST || /objects/bb1234567x || objectCreate || ts, adds, format=html/json/xm, FILE || 200, 201, 400, 403, 500 || Upload metadata for a new object.<br/>FILE = uploaded metadata (not implemented) 
+|Working || PUT || /files/'''oid'''/'''fid'''/derivatives<br/>/files/'''oid'''/'''cid'''/'''fid'''/derivatives || fileDerivatives ||  <br/> ||  <br/> || Regenerate derivatives from a file.
 |-
-| Working || PUT || /objects/bb1234567x || objectUpdate || ts, adds, updates, delete, format=html/json/xml, mode=all, FILE || 200, 400, 403, 500 || Upload metadata to update an existing object.<br/>FILE = uploaded metadata – entire object replacement mode implemented, need to implement same-predicates replacement mode. 
+|Working || GET || /files/'''oid'''/'''fid'''/exists<br/>/files/'''oid'''/'''cid'''/'''fid'''/exists || fileExists || fs, format=html/json/xml || 200, 404, 500 || Check whether a file exists. 
 |-
-| Working || PUT || /objects/bb1234567x/1.tif<br/>/objects/bb1234567x/1/2.tif || fileUpload || fs, ts, FILE || 200, 400, 403, 500, 502 || Upload a modified/replacement file.<br/>FILE = uploaded data file 
+|Working || GET || /files/'''oid'''/'''fid'''/fixity<br/>/files/'''oid'''/'''cid'''/'''fid'''/fixity || fileFixity ||  <br/> || <br/>  || Check file against checksums.
 |-
-| Working || DELETE || /objects/bb1234567x || objectDelete || ts, format=html/json/xml || 200, 400, 500 || Delete an object. 
+|Working || GET || /files/'''oid'''/'''fid'''<br/>/files/'''oid'''/'''cid'''/'''fid''' || fileShow || fs, download, name || <br/>  || Retrieve files (third-party FileStoreServlet with local modifications). 
 |-
-| Working || DELETE || /objects/bb1234567x/selective<br/>/objects/bb1234567x/1/selective || selectiveDelete || predicate*, ts, format=html/json/xml || 200, 400, 500 || Selectively delete portions of an object or component record.<br/>id* = multiple predicate names to delete.
+|Working || POST || /files/'''oid'''/'''fid'''<br/>/files/'''oid'''/'''cid'''/'''fid''' || fileUpload || fs, ts, format=html/json/xml, FILE || 200, 201, 400, 500 || Upload a new file.<br/>FILE = uploaded data file 
 |-
-| Working || DELETE || /files/bb1234567x/1.tif<br/>/files/bb1234567x/1/2.tif || fileDelete || fs, ts, format=html/json/xml || 200, 400, 403, 500 || Delete a file. 
+|Working || PUT || /files/'''oid'''/'''fid'''<br/>/files/'''oid'''/'''cid'''/'''fid''' || fileUpload || fs, ts, FILE || 200, 400, 403, 500, 502 || Upload a modified/replacement file.<br/>FILE = uploaded data file 
 |-
+|Working || DELETE || /files/'''oid'''/'''fid'''<br/>/files/'''oid'''/'''cid'''/'''fid''' || fileDelete || fs, ts, format=html/json/xml || 200, 400, 403, 500 || Delete a file. 
 |-
-| Working || GET || /index || indexSearch || fs, format=curator/grid, xsl, profile, v.template, SOLR || 200, 500 || Search the Solr index.<br/>SOLR = standard Solr options 
+|Working || GET || /index || indexSearch || fs, format=curator/grid, xsl, profile, v.template, SOLR || 200, 500 || Search the Solr index.<br/>SOLR = standard Solr options 
 |-
-| Working || POST || /index || indexUpdate || id*, fs, ts, format=html/json/xml || 200, 400, 500 || Bulk index objects in Solr.<br/>id* = multiple id values for bulk indexing 
+|Working || POST || /index || indexUpdate || id*, fs, ts, format=html/json/xml || 200, 400, 500 || Bulk index objects in Solr.<br/>id* = multiple id values for bulk indexing 
 |-
-| Working || POST || /objects/bb1234567x/index || indexUpdate || ts, format=html/json/xml || 200, 400, 500 || Index a single object in Solr. 
+|Working || DELETE || /index || indexDelete || id*, ts, format=html/json/xml || 200, 400, 500 || Bulk delete objects in Solr.<br/>id* = multiple id values for bulk deletion 
 |-
-| Working || DELETE || /objects/bb1234567x/index || indexDelete || ts, format=html/json/xml || 200, 400, 500 || Delete a single object in Solr. 
+|Working || POST || /next_id || identifierCreate || name, count, format=html/json/xml || 200, 500 || Generate an identifier. 
 |-
-| Working || DELETE || /index || indexDelete || id*, ts, format=html/json/xml || 200, 400, 500 || Bulk delete objects in Solr.<br/>id* = multiple id values for bulk deletion 
+|Working || GET || /objects || objectsListAll || ts, format=html/json/xml || 200, 500 || List all objects in the triplestore
 |-
-| Not Tested || POST || /queue || indexQueue || id*, ts, format=html/json/xml || 200, 400, 500 || Bulk add objects to ActiveMQ queue to be updated by DAMS Solrizer.<br/>id* = multiple id values for bulk indexing
+|Working || GET || /objects/'''oid''' || objectShow || ts, format=nt/xml || 200, 400, 404, 500 || Non-recursive metadata retrieval.  Need to implement same-predicates retrieval mode. 
 |-
-| Not Tested || DELETE || /queue || indexQueue || id*, ts, format=html/json/xml || 200, 400, 500 || Bulk add objects to ActiveMQ queue to be deleted by DAMS Solrizer.<br/>id* = multiple id values for bulk deletion 
+|Working || POST || /objects/'''oid''' || objectCreate || ts, adds, format=html/json/xm, FILE || 200, 201, 400, 403, 500 || Upload metadata for a new object.<br/>FILE = uploaded metadata (not implemented) 
 |-
+|Working || PUT || /objects/'''oid''' || objectUpdate || ts, adds, updates, delete, format=html/json/xml, mode=all, FILE || 200, 400, 403, 500 || Upload metadata to update an existing object.<br/>FILE = uploaded metadata â€“ entire object replacement mode implemented, need to implement same-predicates replacement mode. 
 |-
-| Working || GET || /units || unitListAll || ts, format=html/json/xml || 200, 500 || List all repository records. 
+|Working || DELETE || /objects/'''oid''' || objectDelete || ts, format=html/json/xml || 200, 400, 500 || Delete an object. 
 |-
-| Working || GET || /units/bb1234567x || unitListObjects || ts, format=html/json/xml || 200, 404, 500 || List all objects in a repository. 
+|Working || GET || /objects/'''oid'''/exists || objectExists || ts, format=html/json/xml || 200, 404, 500 || Check whether there are any triples describing an object. 
 |-
-| Working || GET || /units/bb1234567x/count || unitCount || ts, format=html/json/xml || 200, 404, 500 || Count the number of objects in a repository. 
+|Working || GET || /objects/'''oid'''/export || objectShow || ts, format=nt/xml || 200, 400, 404, 500 || Recursive metadata retrieval. 
 |-
-| Not Implemented || GET || /units/bb1234567x/embargo || unitEmbargo ||  <br/> || <br/>  || List all objects with embargo dates set. 
+|Working || GET || /objects/'''oid'''/files || objectListFiles || format=html/json/xml || 200, 404, 500 || Get a list of all files attached to this object. 
 |-
-| Working || GET || /units/bb1234567x/files || unitFiles || ts, format=html/json/xml || 200, 404, 500 || List all files associated with all objects in a repository. 
+|Working || POST || /objects/'''oid'''/index || indexUpdate || ts, format=html/json/xml || 200, 400, 500 || Index a single object in Solr. 
 |-
+|Working || DELETE || /objects/'''oid'''/index || indexDelete || ts, format=html/json/xml || 200, 400, 500 || Delete a single object in Solr. 
 |-
-| Working || GET || /collections || collectionListAll || ts, format=html/json/xml || 200, 500 || List all collection records. 
+|Working || DELETE || /objects/'''oid'''/selective<br/>/objects/'''oid'''/'''cid'''/selective || selectiveDelete || predicate*, ts, format=html/json/xml || 200, 400, 500 || Selectively delete portions of an object or component record.<br/>id* = multiple predicate names to delete.
 |-
-| Working || GET || /collections/bb1234567x || collectionListObjects || ts, format=html/json/xml || 200, 404, 500 || List all objects in a collection. 
+|Working || GET || /objects/'''oid'''/transform || objectTransform || xsl, ts, recursive || 200, 400, 404, 500 || Read-only object transform. 
 |-
-| Working || GET || /collections/bb1234567x/count || collectionCount || ts, format=html/json/xml || 200, 404, 500 || Count the number of objects in a collection. 
+|Working || POST || /objects/'''oid'''/transform || objectTransform || xsl, dest, ts, fs, recursive || 200, 400, 404, 500 || Read-write object metadata transform.<br/>If dest is specified, the output will be saved under that fileid. 
 |-
-| Not Implemented || GET || /collections/bb1234567x/embargo || collectionEmbargo || <br/>  ||  <br/> || List all objects with embargo dates set. 
+|Not Implemented || GET || /objects/'''oid'''/validate || objectValidate ||  <br/> ||  <br/> || Validate object metadata and consistency with filestore. 
 |-
-| Working || GET || /collections/bb1234567x/files || collectionFiles || ts, format=html/json/xml || 200, 404, 500 || List all files associated with all objects in a collection. 
+|Working || POST || /queue || indexQueue || id*, ts, format=html/json/xml || 200, 400, 500 || Bulk add objects to ActiveMQ queue to be updated by DAMS Solrizer.<br/>id* = multiple id values for bulk indexing
 |-
-| Working || POST || /objects/bb1234567x/transform || objectTransform || xsl, dest, ts, fs, recursive || 200, 400, 404, 500 || Read-write object metadata transform.<br/>If dest is specified, the output will be saved under that fileid. 
+|Working || DELETE || /queue || indexQueue || id*, ts, format=html/json/xml || 200, 400, 500 || Bulk add objects to ActiveMQ queue to be deleted by DAMS Solrizer.<br/>id* = multiple id values for bulk deletion 
 |-
-| Working || GET || /system/config || config || format=html/json/xml || 200, 500 || Reload system configuration. (Doesn't work for Fedora API).
+|Working || GET || /system/config || config || format=html/json/xml || 200, 500 || Reload system configuration. (Doesn't work for Fedora API).
 |-
-| Working || GET || /system/info || systemInfo || format=html/json/xml || 200, 500 || Display configuration parameters.
+|Working || GET || /system/filestores || list || format=html/json/xml || 200, 500 || List configured filestores. 
 |-
-| Working || GET || /system/version || <br/> || format=html/json/xml || 200, 500 || Display repository version.
+|Working || GET || /system/info || systemInfo || format=html/json/xml || 200, 500 || Display configuration parameters.
 |-
-| Working || GET || /system/filestores || list || format=html/json/xml || 200, 500 || List configured filestores. 
+|Working || GET || /system/predicates || predicateList || format=html/json/xml || 200, 500 || List configured predicates.<br/>Do we need this with automatic ns translation?  Everything should be using names only. 
 |-
-| Working || GET || /system/predicates || predicateList || format=html/json/xml || 200, 500 || List configured predicates.<br/>Do we need this with automatic ns translation?  Everything should be using names only. 
+|Working || GET || /system/triplestores || list || format=html/json/xml || 200, 500 || List configured triplestores. 
 |-
-| Working || GET || /system/triplestores || list || format=html/json/xml || 200, 500 || List configured triplestores. 
+|Working || GET || /system/version || <br/> || format=html/json/xml || 200, 500 || Display repository version.
 |-
+|Working || GET || /units || unitListAll || ts, format=html/json/xml || 200, 500 || List all repository records. 
 |-
-| Not Implemented || GET || /objects/bb1234567x/validate || objectValidate ||  <br/> ||  <br/> || Validate object metadata and consistency with filestore. 
+|Working || GET || /units/'''oid''' || unitListObjects || ts, format=html/json/xml || 200, 404, 500 || List all objects in a repository. 
 |-
-| Working || GET || /files/bb1234567x/1.tif/fixity<br/>/files/bb1234567x/1/2.tif/fixity || fileFixity ||  <br/> || <br/>  || Check file against checksums.
+|Working || GET || /units/'''oid'''/count || unitCount || ts, format=html/json/xml || 200, 404, 500 || Count the number of objects in a repository. 
 |-
-| Working || POST || /files/bb1234567x/1.tif/characterize<br/>/files/bb1234567x/1/2.tif/characterize || fileCharacterize || fs, ts || <br/>  || Extract technical metadata from a file and save it to the triplestore. 
+|Not Implemented || GET || /units/'''oid'''/embargo || unitEmbargo ||  <br/> || <br/>  || List all objects with embargo dates set. 
 |-
-| Working || PUT || /files/bb1234567x/1.tif/characterize<br/>/files/bb1234567x/1/2.tif/characterize || fileCharacterize || fs, ts || <br/>  || Replace existing technical metadata. 
+|Working || GET || /units/'''oid'''/files || unitFiles || ts, format=html/json/xml || 200, 404, 500 || List all files associated with all objects in a repository. 
 |-
-| Working || GET || /files/bb1234567x/1.tif/characterize<br/>/files/bb1234567x/1/2.tif/characterize || fileCharacterize || fs || <br/>  || Extract technical metadata from a file and display it.
+|<br/> || <br/> || xxxxxxxxxxxxxxxxxxxxxxxxxx || <br/> || <br/> || <br/> || <br/>
 |-
-| Working || POST || /files/bb1234567x/1.tif/derivatives<br/>/files/bb1234567x/1/2.tif/derivatives || fileDerivatives ||  <br/> ||  <br/> || Generate derivatives from a file.
-|-
-| Working || PUT || /files/bb1234567x/1.tif/derivatives<br/>/files/bb1234567x/1/2.tif/derivatives || fileDerivatives ||  <br/> ||  <br/> || Regenerate derivatives from a file.
-|-
-|-
-| Not Implemented || GET || /client/authorize || clientAuthorize || <br/>  ||  <br/> || Check client authorization.<br/>Probably handled at container level
 |}
-
 == Status Codes ==
-
 {|
-! Code !! Description !! Notes
+!Code !! Description !! Notes
 |-
-| 200 || OK || Success, object/file exists
+|200 || OK || Success, object/file exists
 |-
-| 201 || Created || File/object created successfully
+|201 || Created || File/object created successfully
 |-
-| 400 || Bad Request || Missing required parameters, not multipart request
+|400 || Bad Request || Missing required parameters, not multipart request
 |-
-| 403 || Forbidden || Deleting non-existing file, using POST to update or PUT to create
+|403 || Forbidden || Deleting non-existing file, using POST to update or PUT to create
 |-
-| 404 || Not Found || Object/file does not exist
+|404 || Not Found || Object/file does not exist
 |-
-| 500 || Internal Error || Other errors
+|500 || Internal Error || Other errors
 |-
-| 502 || Unavailable || Too many uploads
+|502 || Unavailable || Too many uploads
+|-
 |}
-
 == Fedora REST API ==
-
 {|
-! Status !! Method !! REST URI !! Description
+!Status !! Method !! REST URI !! Description
 |-
-| Working || GET || /describe || Describe repository 
+|Working || GET || /describe || Describe repository 
 |-
-| Not Implemented || GET || /objects || Basic search 
+|Not Implemented || GET || /objects || Basic search 
 |-
-| Working || GET || /objects/'''oid''' || Object profile 
+|Working || GET || /objects/'''oid''' || Object profile 
 |-
-| Not Implemented || GET || /objects/'''oid'''/export || Object metadata, with links 
+|Working || POST || /objects/'''oid''' || Create new object 
 |-
-| Not Implemented || GET || /objects/'''oid'''/objectXML || Object metadata 
+|Working || PUT || /objects/'''oid''' || Update object metadata 
 |-
-| Not Implemented || GET || /objects/'''oid'''/validate || Validate object (checksums?) 
+|Working || DELETE || /objects/'''oid''' || Delete object 
 |-
-| Not Implemented || GET || /objects/'''oid'''/versions || List versions 
+|Working || GET || /objects/'''oid'''/datastreams || List files 
 |-
-| Working || GET || /objects/'''oid'''/datastreams || List files 
+|Working || GET || /objects/'''oid'''/datastreams/'''fid''' || File metadata 
 |-
-| Working || GET || /objects/'''oid'''/datastreams/'''fid''' || File metadata 
+|Working || POST || /objects/'''oid'''/datastreams/'''fid''' || Create new file 
 |-
-| Not Implemented || GET || /objects/'''oid'''/datastreams/'''fid'''/history || File history 
+|Working || PUT || /objects/'''oid'''/datastreams/'''fid''' || Update file 
 |-
-| Working || GET || /objects/'''oid'''/datastreams/'''fid'''/content || Download file 
+|Working || DELETE || /objects/'''oid'''/datastreams/'''fid''' || Delete file
 |-
-| Not Implemented || GET || /objects/'''oid'''/datastreams/'''fid'''/relationships || Relationship metadata 
+|Working || GET || /objects/'''oid'''/datastreams/'''fid'''/content || Download file 
 |-
-| Working || POST || /objects/nextPID || Create new identifier 
+|Not Implemented || GET || /objects/'''oid'''/datastreams/'''fid'''/history || File history 
 |-
-| Working || POST || /objects/'''oid''' || Create new object 
+|Not Implemented || GET || /objects/'''oid'''/datastreams/'''fid'''/relationships || Relationship metadata 
 |-
-| Working || POST || /objects/'''oid'''/datastreams/'''fid''' || Create new file 
+|Not Implemented || GET || /objects/'''oid'''/export || Object metadata, with links 
 |-
-| Not Implemented || POST || /objects/'''oid'''/relationships/new || Create new relationship 
+|Not Implemented || GET || /objects/'''oid'''/objectXML || Object metadata 
 |-
-| Working || PUT || /objects/'''oid''' || Update object metadata 
+|Not Implemented || DELETE || /objects/'''oid'''/relationships || Delete relationship
 |-
-| Working || PUT || /objects/'''oid'''/datastreams/'''fid''' || Update file 
+|Not Implemented || POST || /objects/'''oid'''/relationships/new || Create new relationship 
 |-
-| Working || DELETE || /objects/'''oid''' || Delete object 
+|Not Implemented || GET || /objects/'''oid'''/validate || Validate object (checksums?) 
 |-
-| Working || DELETE || /objects/'''oid'''/datastreams/'''fid''' || Delete file
+|Not Implemented || GET || /objects/'''oid'''/versions || List versions 
 |-
-| Not Implemented || DELETE || /objects/'''oid'''/relationships || Delete relationship
+|Working || POST || /objects/nextPID || Create new identifier 
 |-
-| Working || GET || /system/config || Reload configuration files and recompile XSL stylesheets
+|Working || GET || /system/config || Reload configuration files and recompile XSL stylesheets
+|-
 |}
