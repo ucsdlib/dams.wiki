@@ -136,7 +136,7 @@ complex.componentList[1] = MadsYyy.new value: "DEF", sameAs: "http://foo.com/678
 </mads:CorporateName>
 
 <mads:ComplexSubject>
-  <mads:authoritativeLabel>Jefferson, Thomas, 1743-1826--Presidency--1801-1809</mads:authortiativeLabel>
+  <mads:authoritativeLabel>Jefferson, Thomas, 1743-1826--Presidency--1801-1809</mads:authoritativeLabel>
   <mads:componentList rdf:parseType="Collection">
     <mads:PersonalName>
       <mads:authoritativeLabel>Jefferson, Thomas, 1743-1826</mads:authoritativeLabel>
