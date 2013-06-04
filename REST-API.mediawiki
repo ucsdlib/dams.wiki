@@ -36,7 +36,7 @@
 |-
 |Working || GET || /files/'''oid'''/'''fid'''<br/>/files/'''oid'''/'''cid'''/'''fid''' || fs, download, name || <br/>  || Retrieve files (third-party FileStoreServlet with local modifications). 
 |-
-|Working || POST || /files/'''oid'''/'''fid'''<br/>/files/'''oid'''/'''cid'''/'''fid''' || fs, ts, format=html/json/xml, FILE || 200, 201, 400, 500 || Upload a new file.<br/>FILE = uploaded data file 
+|Working || POST || /files/'''oid'''/'''fid'''<br/>/files/'''oid'''/'''cid'''/'''fid''' || fs, ts, format=html/json/xml, FILE, local, srcfs || 200, 201, 400, 500 || Upload a new file.<br/>FILE = uploaded data file<br/>local = path of locally-staged file to use instead of HTTP upload<br/>srcfs =  name of a FileStore to copy the file from instead of using HTTP upload
 |-
 |Working || PUT || /files/'''oid'''/'''fid'''<br/>/files/'''oid'''/'''cid'''/'''fid''' || fs, ts, FILE || 200, 400, 403, 500, 502 || Upload a modified/replacement file.<br/>FILE = uploaded data file 
 |-
