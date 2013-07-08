@@ -1,1 +1,1 @@
-Welcome to the dams wiki!
+* [REST API](/ucsdlib/dams/wiki/REST-API)
