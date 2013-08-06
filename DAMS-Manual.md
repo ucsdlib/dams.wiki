@@ -11,10 +11,11 @@ This document reviews the architecture, data model, and functions of DAMS and it
 
 ![alt text](http://github.com/ "DAMS")
 
+
 ##What is DAMS?
 **DAMS** is a collection of a data model, software applications, and services that accept digital resources into UC San Diego Library systems, classifying and preserving them in intelligent, flexible ways, and then making resources available to library patrons and other information systems.
 
-A brief overview of what the DAMS does:
+**_A brief overview of what the DAMS does:_**
 
 1. Multimedia objects are ingested into DAMS.
 
