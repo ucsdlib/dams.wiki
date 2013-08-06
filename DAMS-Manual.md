@@ -13,7 +13,7 @@ This document reviews the architecture, data model, and functions of DAMS and it
 
 
 ##What is DAMS?
-**DAMS** is a collection of a data model, software applications, and services that accept digital resources into UC San Diego Library systems, classifying and preserving them in intelligent, flexible ways, and then making resources available to library patrons and other information systems.
+DAMS is a collection of a data model, software applications, and services that accept digital resources into UC San Diego Library systems, classifying and preserving them in intelligent, flexible ways, and then making resources available to library patrons and other information systems.
 
 **_A brief overview of what the DAMS does:_**
 
@@ -26,7 +26,7 @@ This document reviews the architecture, data model, and functions of DAMS and it
 ##DAMS Architecture
 ![alt text](https://github.com/picture.jpg "DAMS Architecture")
 
-**DAMS** is composed of many linked applications and components.  The Java-based **DAMS Manager** handles many curator tasks such as batch ingest, metadata standardization into the **DAMS Data Model**, and derivative creation.  The Ruby-based **DAMS Hydra Head** is the primary interface for users, managing the look and feel as well as the discovery and display of digital objects. The **DAMS API** provides RESTian access to the Java-based **DAMS Repository**, which is tightly coupled to local and/or cloud based storage.  Preservation of the objects is provided by Chronopolis. The Hydra Head and Repository utilize the indexing capabilities of Solr. Finally, a Wowza server provides streaming access to digital objects. This combination of components provide a complete system for working with simple to complex digital objects, and enable the UC San Diego Libraries to host and deliver resources in almost any digital format. 
+DAMS is composed of many linked applications and components.  The Java-based **DAMS Manager** handles many curator tasks such as batch ingest, metadata standardization into the **DAMS Data Model**, and derivative creation.  The Ruby-based **DAMS Hydra Head** is the primary interface for users, managing the look and feel as well as the discovery and display of digital objects. The **DAMS API** provides RESTian access to the Java-based **DAMS Repository**, which is tightly coupled to local and/or cloud based storage.  Preservation of the objects is provided by Chronopolis. The Hydra Head and Repository utilize the indexing capabilities of Solr. Finally, a Wowza server provides streaming access to digital objects. This combination of components provide a complete system for working with simple to complex digital objects, and enable the UC San Diego Libraries to host and deliver resources in almost any digital format. 
 
 ##DAMS Data Model
 DAMS is able to work with a wide variety of digital objects because of its Data Model, a set of classes and subclasses that can describe any digital object.
@@ -45,7 +45,7 @@ Administrative metadata is modeled on PREMIS, including our Rights and DAMSEvent
 
 ![alt text](https://github.com/picture.jpg "Figure")
 
-New library resources, along with their metadata, are typically ingested into **DAMS** in bulk using **DAMS Manager**. (Over time this functionality will become part of the **DAMS Hydra Head** and the **DAMS Manager** will become obsolete.)
+New library resources, along with their metadata, are typically ingested into DAMS in bulk using **DAMS Manager**. (Over time this functionality will become part of the **DAMS Hydra Head** and the **DAMS Manager** will become obsolete.)
 
 During this process, data files for each resource are copied to **DAMS Storage**, and metadata is standardized and stored as *triples* in the **DAMS triplestore** and indexed by Solr. Resources can also be added manually by curators, and metadata added or edited, using the **DAMS Hydra Head Editor**. 
 
