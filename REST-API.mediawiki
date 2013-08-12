@@ -172,6 +172,6 @@
 |-
 |Working || POST || /objects/nextPID || Create new identifier 
 |-
-|Working || GET || /system/config || Reload configuration files and recompile XSL stylesheets
+|Working || GET || /system/config || Extension to reload configuration files and recompile XSL stylesheets
 |-
 |}
