@@ -1,6 +1,7 @@
 #Introducing DAMS
-####An overview of the Digital Asset Management System (DAMS)
-#####Presented by UC San Diego Library
+An overview of the Digital Asset Management System (DAMS)
+
+Presented by UC San Diego Library
 
 ##Introducing the Digital Asset Management System
 The UC San Diego Library’s **Digital Asset Management System** ( **DAMS** ) is a technology framework for preserving, managing, and making digital objects and their metadata available, both within the university’s current library systems, and to external groups and applications. 
