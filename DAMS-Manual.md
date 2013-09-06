@@ -10,7 +10,6 @@ DAMS is designed to accommodate the widest possible spectrum of digital media he
 
 This document reviews the architecture, data model, and functions of DAMS and its components.
 
-![alt text](http://github.com/ "DAMS")
 
 
 ##What is DAMS?
@@ -25,14 +24,14 @@ DAMS is a collection of a data model, software applications, and services that a
 3. Resources are made available to a variety of systems and users.
 
 ##DAMS Architecture
-![alt text](https://github.com/picture.jpg "DAMS Architecture")
+![DAMS Architecture](https://github.com/ucsdlib/dams/blob/master/images/DAMS.png?raw=true)
 
 DAMS is composed of many linked applications and components.  The Java-based **DAMS Manager** handles many curator tasks such as batch ingest, metadata standardization into the **DAMS Data Model**, and derivative creation.  The Ruby-based **DAMS Hydra Head** is the primary interface for users, managing the look and feel as well as the discovery and display of digital objects. The **DAMS API** provides RESTian access to the Java-based **DAMS Repository**, which is tightly coupled to local and/or cloud based storage.  Preservation of the objects is provided by Chronopolis. The Hydra Head and Repository utilize the indexing capabilities of Solr. Finally, a Wowza server provides streaming access to digital objects. This combination of components provide a complete system for working with simple to complex digital objects, and enable the UC San Diego Libraries to host and deliver resources in almost any digital format. 
 
 ##DAMS Data Model
 DAMS is able to work with a wide variety of digital objects because of its Data Model, a set of classes and subclasses that can describe any digital object.
 
-![alt text](https://github.com/pic.jpg "DAMS Data Model")
+![DAMS Data Model](https://github.com/ucsdlib/dams/blob/master/images/DAMS%20Data%20Model.png?raw=true)
 
 The core of the data model is the Object class, which represents an intellectual work.  File records (content files) can be attached directly to Objects to handle simple objects with a single data file.  Objects can be subdivided into Components, which can form an arbitrarily-complex hierarchy to represent the rich structure found in some materials, particularly archival holdings and research data.  All File records attached directly to an Object or Component are equivalent, only differing in format or quality (for example, a source file and derivatives generated from it, or video files in multiple formats for different platforms).  File records contain technical metadata to support fixity checking, format discovery and selecting the appropriate file to use for presentation in an access system user interface.
 
@@ -44,7 +43,7 @@ Administrative metadata is modeled on PREMIS, including our Rights and DAMSEvent
 
 ##How Resources Are Managed and Utilized Within DAMS
 
-![alt text](https://github.com/picture.jpg "Figure")
+![DAMS Resources](https://github.com/ucsdlib/dams/blob/master/images/DAMS%20Resources.png?raw=true)
 
 New library resources, along with their metadata, are typically ingested into DAMS in bulk using **DAMS Manager**. (Over time this functionality will become part of the **DAMS Hydra Head** and the **DAMS Manager** will become obsolete.)
 
