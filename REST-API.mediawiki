@@ -1,4 +1,5 @@
 == DAMS 4 REST API Implementation ==
+See also [/ucsdlib/dams/wiki/REST-API-Response-Samples sample responses]
 {|
 !Status !! Method !! REST URI !! Parameters !! Response Codes !! Description
 |-
