@@ -284,7 +284,7 @@ Writer of introduction
 Writer of preface  
 Writer of supplementary textual content  
 
-### <a name="typeofresource"></a>Type of Resource
+### <a name="typeofresource"></a>Types of Resource
 cartographic  
 data  
 moving image  
@@ -299,7 +299,7 @@ still image
 text  
 three dimensional object  
 
-### <a name="subjects"></a>Subjects 
+### <a name="subjects"></a>Subject Types 
 anatomy  
 conference name  
 corporate name  
