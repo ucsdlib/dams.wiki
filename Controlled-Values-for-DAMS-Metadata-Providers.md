@@ -300,16 +300,16 @@ text
 three dimensional object  
 
 ### <a name="subjects"></a>Subjects 
-anatomy
-conference name
-corporate name
-cruise
-family name
-genre
-geographic
-lithology
-personal name
-scientific name
-series
-temporal
-topic
+anatomy  
+conference name  
+corporate name  
+cruise  
+family name  
+genre  
+geographic  
+lithology  
+personal name  
+scientific name  
+series  
+temporal  
+topic  
