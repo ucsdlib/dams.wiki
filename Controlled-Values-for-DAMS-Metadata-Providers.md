@@ -1,8 +1,9 @@
 ## Controlled Values Lists for DAMS Metadata
 These lists are for data providers who want to use controlled values when generating metadata for their collections. These lists are contained here because they are too long to contain in TPOT's [_Best Practices For Data Provider's Document_](http://tpot.ucsd.edu/digital-objects/bp-providers.html), and these lists should be used in conjunction with that guidance. Any questions or problems can be directed at the [Digital Object Metadata Management Unit](https://github.com/orgs/ucsdlib/teams/domm).  
-* [Identifiers](#identifiers)
+* [Identifier Types](#identifiers)
 * [Roles for Creators/Contributors](#roles)
-* [Type of Resource](#typeofresource)
+* [Types of Resource](#typeofresource)
+* [Subject Types](#subjects)
 
 ### <a name="identifiers"></a>Identifiers 
 **Publicly viewable:**  
@@ -296,4 +297,19 @@ sound recording-musical
 sound recording-nonmusical  
 still image  
 text  
-three dimensional object
+three dimensional object  
+
+### <a name="subjects"></a>Subjects 
+anatomy
+conference name
+corporate name
+cruise
+family name
+genre
+geographic
+lithology
+personal name
+scientific name
+series
+temporal
+topic
